@@ -2,24 +2,17 @@ import type { InputHTMLAttributes, ReactNode } from "react";
 import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** A floating paper page, same shape as <Page> but sized for a single form. */
 export function AuthPage({
-  eyebrow,
   title,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <section className="page relative mx-auto my-4 w-full max-w-xl px-6 py-12 sm:px-10 sm:py-14">
-      <div aria-hidden className="absolute inset-x-6 -bottom-2 -z-10 h-6 rounded-b-3xl bg-card/70 shadow-soft" />
-      <div aria-hidden className="absolute inset-x-12 -bottom-4 -z-20 h-6 rounded-b-3xl bg-card/40 shadow-soft" />
-      <p className="font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase">{eyebrow}</p>
-      <h1 className="mt-4 font-display text-3xl leading-[1.08] font-medium tracking-tight text-balance sm:text-[2.4rem]">
-        {title}
-      </h1>
+    <section className="mx-auto my-8 w-full max-w-md rounded-xl border bg-card px-6 py-10 sm:px-8">
+      <h1 className="font-display text-3xl leading-tight font-medium tracking-tight text-balance">{title}</h1>
       <div className="mt-8">{children}</div>
     </section>
   );
@@ -34,7 +27,7 @@ export function Field({
 }: { label: string; id: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <label htmlFor={id} className="block">
-      <span className="font-mono text-[10px] tracking-[0.15em] text-muted-foreground uppercase">{label}</span>
+      <span className="text-sm font-medium">{label}</span>
       <input
         id={id}
         className={cn(

@@ -89,7 +89,7 @@
   --secondary: oklch(0.958 0.004 91.4);
   --secondary-foreground: oklch(0.181 0.059 278.7);
   --muted: oklch(0.958 0.004 91.4);
-  --muted-foreground: oklch(0.592 0.049 286.2);
+  --muted-foreground: oklch(0.48 0.05 286.2);
   --faint: oklch(0.762 0.041 288.5);
   --accent: oklch(0.485 0.291 264.1 / 0.08);
   --accent-foreground: oklch(0.485 0.291 264.1);
@@ -200,6 +200,12 @@
   background: radial-gradient(ellipse at center, transparent 45%, var(--vignette) 100%);
 }
 
+/* Fades the grid out below the hero so it frames the top of the page only */
+@utility desk-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+
 /* A floating paper page */
 @utility page {
   background: var(--card);
@@ -216,23 +222,6 @@
   background: var(--gradient-ink);
 }
 
-/* Ruled ledger lines for paper surfaces */
-@utility ruled {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 31px,
-    var(--border) 31px,
-    var(--border) 32px
-  );
-}
-
-/* Receipt zig-zag torn edge */
-@utility torn-bottom {
-  --z: 8px;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--z) * 2) 100%;
-}
-
 /* Scroll reveal: light, transform+opacity only */
 @utility reveal {
   opacity: 0;
@@ -245,28 +234,6 @@
   }
 }
 
-@keyframes float-y {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-@utility animate-float {
-  animation: float-y 7s ease-in-out infinite;
-}
-
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@utility animate-ticker {
-  animation: ticker 40s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
@@ -275,17 +242,9 @@
     transform: none;
     transition: none;
   }
-  .animate-float,
-  .animate-ticker {
-    animation: none;
-  }
 }
 
 .theme-knob[data-dark="true"] { transform: translateX(32px); }
-.book-spread { position: relative; background: var(--card); box-shadow: var(--shadow-page); border-radius: 8px; }
-.book-spread::before { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--border); }
-.ledger-margin { border-left: 1px solid var(--primary-soft); }
-
 /* Device frames scale with the device: sizes use cqw (1% of the figure's width). */
 .device-fig { container-type: inline-size; }
 .phone-frame { position: relative; padding: max(1px, 1cqw); background: var(--device); border: max(1.5px, 1.5cqw) solid var(--device-edge); border-radius: 13cqw; box-shadow: var(--shadow-device); }
@@ -294,5 +253,3 @@
 .laptop-frame img { display: block; width: 100%; height: auto; border-radius: 0.6cqw; }
 .laptop-base { height: 1.8cqw; width: 107%; margin-left: -3.5%; background: var(--device-edge); border-radius: 0.3cqw 0.3cqw 2cqw 2cqw; }
 
-.receipt-paper { background: var(--receipt); box-shadow: var(--shadow-page); border-radius: 4px 4px 0 0; border-top: 3px solid var(--primary); }
-@media (max-width: 767px) { .book-spread::before { display: none; } }

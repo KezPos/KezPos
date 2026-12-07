@@ -23,12 +23,15 @@
         {
           "kind": "list",
           "items": [
-            "Account information: your email address and business name",
+            "Account information: your email address, and your name and phone number if you choose to give them",
+            "Shop details you enter: your business name, address, phone number and email, which appear on your receipts",
             "Business data you enter into the App: inventory, sales, refunds, receipts, payment history and customer records (such as customer names, phone numbers and balances)",
+            "Supplier and expense records: supplier names, phone numbers and emails, stock orders and payments to suppliers, and the bills and expenses you track",
             "Payment data, if you use M-Pesa: transaction references, amounts, payment times and the phone number associated with a payment",
-            "Tax data, if you use KRA eTIMS: the invoice and refund details submitted for each sale, and your business tax registration details",
+            "Tax data, if you use KRA eTIMS: the invoice and refund details submitted for each sale, any buyer KRA PIN you enter, and your business tax registration details",
             "Business details you share with us so we can set up KRA eTIMS or M-Pesa for your business",
-            "A device notification token, if you allow notifications"
+            "Subscription data: your plan, start and end dates, payment reference (KP Code) and the payments you make to renew",
+            "Cashier device details: the name and connection status of devices you connect as cashier or picker devices"
           ]
         }
       ]
@@ -36,10 +39,7 @@
     {
       "title": "3. How We Use Your Information",
       "blocks": [
-        {
-          "kind": "p",
-          "text": "We use this information to:"
-        },
+        { "kind": "p", "text": "We use this information to:" },
         {
           "kind": "list",
           "items": [
@@ -47,7 +47,10 @@
             "Sync your business data across your Android and Windows devices and restore it when you sign in on a new device",
             "Submit receipts and refunds to KRA through eTIMS, where you have enabled it",
             "Send M-Pesa payment requests and show payments you have received, where you have enabled it",
-            "Send notifications, such as low-stock alerts and important account or service messages",
+            "Manage your subscription, including your trial, renewals and payment confirmation",
+            "Let cashier and picker devices work with your admin device",
+            "Show notifications on your device, such as new-order alerts on picker devices",
+            "Check for app updates and verify them before they are installed",
             "Maintain, secure and improve the App"
           ]
         },
@@ -62,7 +65,7 @@
       "blocks": [
         {
           "kind": "p",
-          "text": "The App may ask for permission to send notifications. Notifications are optional. You can allow or block them at any time in your device settings, and the core features of the App continue to work without them."
+          "text": "The App may show notifications on your device, for example when a new order is ready on a picker device. These notifications are created on your device. You can allow or block them at any time in your device settings, and the core features of the App continue to work without them."
         }
       ]
     },
@@ -90,16 +93,21 @@
     {
       "title": "6. Data Storage & Security",
       "blocks": [
-        {
-          "kind": "p",
-          "text": "Your data is stored in two places:"
-        },
+        { "kind": "p", "text": "Your data is stored in two places:" },
         {
           "kind": "list",
           "items": [
             "Locally on your device, for offline access and performance (Android and Windows)",
             "On Supabase cloud servers, used for backup, cross-device sync and the secure storage of integration credentials"
           ]
+        },
+        {
+          "kind": "p",
+          "text": "Cashier and picker devices connect to your admin device over your local network. They get their data from the admin device, and that connection does not go through our servers."
+        },
+        {
+          "kind": "p",
+          "text": "Backups and exports you create are saved where you choose. A receipt you share leaves the App only through the sharing option you pick on your device."
         },
         {
           "kind": "p",
@@ -112,18 +120,23 @@
       "blocks": [
         {
           "kind": "p",
-          "text": "Your data is kept for as long as your account is active. You can delete all your data at any time from the App:"
+          "text": "Your data is kept for as long as your account is active. You can delete all your data from the App:"
         },
         {
           "kind": "list",
           "items": [
-            "Go to Settings → Backup & Data → Delete All Data",
-            "This permanently deletes your data from your device and from our cloud servers"
+            "Go to Settings → Advanced → Delete All Data",
+            "This removes your data from your device and from our cloud servers",
+            "If any receipt or refund has already been submitted to KRA, the App will not delete everything, because those tax records must be kept. Contact us instead"
           ]
         },
         {
           "kind": "p",
-          "text": "You can also request account deletion by contacting us at kezposapp@gmail.com. We will process deletion requests within 30 days."
+          "text": "Items, customers, suppliers and expenses you delete are marked as deleted so your sales and purchase history stays accurate. Deleted items stay in Trash for up to 30 days, and items with sales history are archived to protect your records."
+        },
+        {
+          "kind": "p",
+          "text": "You can also request account deletion by contacting us at {{email}}. We will process deletion requests within 30 days."
         },
         {
           "kind": "p",
@@ -144,13 +157,13 @@
             "Access: request a copy of the personal data we hold about you",
             "Correction: request correction of inaccurate data",
             "Deletion: request erasure of your personal data",
-            "Portability: export your data at any time using the App's Export Database feature",
+            "Portability: export your data at any time from Settings → Backup & Data, using Full Backup, Export Table or the PDF reports",
             "Objection: object to the processing of your data in certain circumstances"
           ]
         },
         {
           "kind": "p",
-          "text": "To exercise any of these rights, contact us at kezposapp@gmail.com."
+          "text": "To exercise any of these rights, contact us at {{email}}."
         }
       ]
     },
@@ -167,7 +180,8 @@
             "Supabase: database, authentication and secure secrets storage. Your data is processed in line with Supabase's privacy policy.",
             "DigiTax: integration with KRA eTIMS, used only if you enable tax compliance.",
             "Safaricom (M-Pesa): payment requests and payment records, used only if you enable M-Pesa.",
-            "KRA: the tax authority that receives eTIMS submissions."
+            "KRA: the tax authority that receives eTIMS submissions.",
+            "GitHub: hosts the KezPos downloads and the update information the App checks. GitHub can see your device's IP address when you check for or download an update."
           ]
         },
         {
@@ -203,7 +217,7 @@
         },
         {
           "kind": "p",
-          "text": "Email: kezposapp@gmail.com"
+          "text": "Email: {{email}}"
         }
       ]
     }
@@ -235,12 +249,13 @@
             "Track inventory, organise products into categories and manage stock levels",
             "Record sales and refunds, and link refunds to the original sale",
             "Manage customer records, credit and payment history",
+            "Record supplier orders and payments, and track the expenses you pay",
             "Generate digital receipts, and sales, profit, product and customer reports",
-            "Set up cashier devices with limited access",
+            "Set up cashier and picker devices with limited access",
             "Submit receipts and refunds to KRA eTIMS through DigiTax, where enabled",
             "Send M-Pesa payment requests and view received payments, where enabled",
             "Synchronise business data to the cloud across devices",
-            "Connect to Bluetooth thermal printers for physical receipts"
+            "Connect to Bluetooth thermal printers, and to printers installed on Windows, for physical receipts"
           ]
         },
         {
@@ -285,7 +300,36 @@
       ]
     },
     {
-      "title": "5. KRA eTIMS and M-Pesa Integrations",
+      "title": "5. Subscription and Payment",
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "KezPos can be tried free for the trial period shown in the App. After the trial, a paid subscription is needed to keep full access. Plans and prices are shown on our website and in the App's Subscription screen."
+        },
+        {
+          "kind": "p",
+          "text": "Subscriptions are paid in advance for the period you choose. You can pay by M-Pesa from the Subscription screen in the App, or by arrangement with us. Always use the KP Code shown in the App as your payment reference."
+        },
+        {
+          "kind": "p",
+          "text": "Your subscription covers your admin device. Cashier and picker devices that connect to it do not need a subscription of their own."
+        },
+        {
+          "kind": "p",
+          "text": "When your subscription ends there is a short grace period. After that, you can no longer check sales or make refunds, and inventory becomes read-only. You can still open your reports, settings and records, and export or back up your data."
+        },
+        {
+          "kind": "p",
+          "text": "The App checks your subscription on your device, so it keeps working offline for a limited time, between 3 and 90 days depending on your plan. Connect to the internet from time to time so the App can confirm your subscription. Setting your device's clock backwards to extend access is treated as an expired subscription."
+        },
+        {
+          "kind": "p",
+          "text": "If you believe you have been charged in error, contact us at {{email}}."
+        }
+      ]
+    },
+    {
+      "title": "6. KRA eTIMS and M-Pesa Integrations",
       "blocks": [
         {
           "kind": "p",
@@ -310,7 +354,7 @@
       ]
     },
     {
-      "title": "6. Notifications",
+      "title": "7. Notifications",
       "blocks": [
         {
           "kind": "p",
@@ -319,7 +363,7 @@
       ]
     },
     {
-      "title": "7. Data Ownership",
+      "title": "8. Data Ownership",
       "blocks": [
         {
           "kind": "p",
@@ -336,7 +380,16 @@
       ]
     },
     {
-      "title": "8. Disclaimers & Limitation of Liability",
+      "title": "9. Updates",
+      "blocks": [
+        {
+          "kind": "p",
+          "text": "KezPos is updated through official releases. The App checks for updates and verifies each download before it is installed. Some updates may be required, for example to fix a security problem or to keep the service working, and you may need to install them to keep using the App."
+        }
+      ]
+    },
+    {
+      "title": "10. Disclaimers & Limitation of Liability",
       "blocks": [
         {
           "kind": "p",
@@ -345,11 +398,15 @@
         {
           "kind": "p",
           "text": "To the maximum extent permitted by Kenyan law, KezPos is not liable for indirect, incidental or consequential loss arising from your use of the App. This includes loss of data or revenue, failed or delayed tax or payment submissions, and penalties arising from the information you record or submit."
+        },
+        {
+          "kind": "p",
+          "text": "Reports and profit figures are calculated from what you record, such as cost prices, expenses and supplier fees. They are a management aid, not accounting, tax or legal advice. Keep your own backups of important records."
         }
       ]
     },
     {
-      "title": "9. Modifications to the App & Terms",
+      "title": "11. Modifications to the App & Terms",
       "blocks": [
         {
           "kind": "p",
@@ -362,7 +419,7 @@
       ]
     },
     {
-      "title": "10. Governing Law",
+      "title": "12. Governing Law",
       "blocks": [
         {
           "kind": "p",
@@ -371,7 +428,7 @@
       ]
     },
     {
-      "title": "11. Contact Us",
+      "title": "13. Contact Us",
       "blocks": [
         {
           "kind": "p",
@@ -379,7 +436,7 @@
         },
         {
           "kind": "p",
-          "text": "Email: kezposapp@gmail.com"
+          "text": "Email: {{email}}"
         }
       ]
     }

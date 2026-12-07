@@ -385,8 +385,7 @@ export function NotFound() {
         .nf-spider-body { animation: nf-spider 2.8s ease-in-out infinite alternate; }
         @media (prefers-reduced-motion: reduce) { .nf-rat, .nf-bob, .nf-thread, .nf-spider-body { animation: none; } }
       `}</style>
-      <div aria-hidden className="desk-grid pointer-events-none fixed inset-0 -z-50" />
-      <div aria-hidden className="desk-vignette pointer-events-none fixed inset-0 -z-40" />
+      <div aria-hidden className="desk-grid desk-fade pointer-events-none absolute inset-x-0 top-0 -z-50 h-[620px]" />
 
       <header className="sticky top-0 z-50 px-3 pt-3 sm:px-6">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-[18px] bg-card/90 px-3 py-2 shadow-soft backdrop-blur-md sm:px-4">
@@ -402,11 +401,8 @@ export function NotFound() {
         <div className="page mx-auto max-w-3xl overflow-hidden">
           <BoxScene />
           <div className="px-6 pt-2 pb-10 text-center sm:px-10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Error 404 · Page not found</p>
-            <h1 className="mt-4 font-display text-3xl sm:text-5xl">This page has gone missing.</h1>
-            <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-muted-foreground">
-              The link may be out of date, or the page may have been moved or removed. Everything else is right where you left it.
-            </p>
+            <h1 className="font-display text-3xl sm:text-5xl">We can’t find that page.</h1>
+            <p className="mx-auto mt-4 max-w-md text-base leading-7 text-foreground/75">The link may be old, or the page may have moved.</p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <Link to="/" className={btn.primary}><Home className="size-4" /> Back to home</Link>
               <Link to="/features" className={btn.ghost}>See features <ArrowRight className="size-4" /></Link>

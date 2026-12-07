@@ -1,11 +1,11 @@
 {
   "/": {
     "title": "KezPos: The back office for Kenyan businesses",
-    "description": "Sales, stock, customers and profit in one offline-first app for Android and Windows, with KRA eTIMS and M-Pesa built in. Made for Kenyan shops and wholesalers."
+    "description": "Sales, stock, customers, suppliers and expenses in one app for Android and Windows, with M-Pesa and KRA eTIMS built in. Works offline. Made for Kenyan shops."
   },
   "features": {
     "title": "Features | KezPos",
-    "description": "Sales and refunds, inventory with multi-unit pricing, customer credit, reports, cashier mode, KRA eTIMS and M-Pesa in KezPos for Android and Windows."
+    "description": "Checkout, M-Pesa, KRA eTIMS, refunds, inventory, suppliers, expenses, reports and cashier mode in KezPos for Android and Windows."
   },
   "install": {
     "title": "Download & Install | KezPos",

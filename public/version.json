@@ -1,19 +1,19 @@
 {
-  "versionCode": 4028,
-  "versionName": "1.4.5",
+  "versionCode": 4029,
+  "versionName": "1.4.6",
   "minSupportedVersionCode": 4025,
-  "minSupportedVersionName": "1.4.3",
+  "minSupportedVersionName": "1.4.5",
   "releaseDate": "2026-11-9",
-  "whatsNew": "- Added Cashier mode: Admins can now connect multiple devices locally without requiring an internet connection. All data stays on-site.\n Added Oversell option. When toggled on, user can sell items even after stock quantity reaches zero.\n User can now receive payments or send an STK push via M-Pesa\n Added option to enable or disable eTIMs",
-  "downloadUrl": "https://github.com/KezPos/KezPos/releases/download/v1.4.5/KezPos-v1.4.5.apk",
-  "windowsDownloadUrl": "https://github.com/KezPos/KezPos/releases/download/v1.4.5/KezPos-v1.4.5-setup.exe",
+  "whatsNew": " Suppliers: record supplier orders, receive stock and track what you owe.\n Expenses: track rent, power, salaries and other bills.\n M-Pesa: send an STK push from the sale, or attach a payment you have already received.\n Oversell: optionally allow selling an item after its stock reaches zero.\n KRA eTIMS: you can now turn it on or off.",
+  "downloadUrl": "https://github.com/KezPos/KezPos/releases/download/v1.4.6/KezPos-v1.4.6.apk",
+  "windowsDownloadUrl": "https://github.com/KezPos/KezPos/releases/download/v1.4.6/KezPos-v1.4.6-setup.exe",
   "linuxDownloadUrl": null,
   "macosDownloadUrl": null,
   "forceUpdate": false,
   "allowPay": false,
   "payDisabledMessage": "Payments are paused for scheduled maintenance.",
   "baseUrl": "https://kezpos.co.ke",
-  "sha256": "4d2c8fb47b3b4ee7168be6ae52d08271ffbbea258f93f9819ad27d665a03d107",
-  "sha256Windows": "30c7f9f42952c23dbf530ace9517b91c707f61a7bab65552b791f48e57f6e25e",
-  "signature": "XEkXkcUAA3YZovepK7kktghkfx/54Q8XQHXeZiW2+EqellzDNKdqOlhQftXomPOuAJL33xUFygG/EEcfyKofAA=="
+  "sha256": "67620c33b83bfc13aef75f342a8298c08e543cf779e89ac4c7b23f2efd303b8b",
+  "sha256Windows": "cf8fd62415e21c9f4cda011fa191a27ad58948200057d58af17cefaf17f3393a",
+  "signature": "fNdVG4q1WISpbzoRZeRFoprR34ucZvy0TAVl3DuDKdHUeHP0y2buiz1o6AAjlwalmENPm5gTE5exWignZAt3BQ=="
 }
