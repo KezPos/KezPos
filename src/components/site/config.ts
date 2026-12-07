@@ -16,14 +16,14 @@ export const KEZPOS = {
     {
       platform: "Android",
       label: "Download APK",
-      url: "https://github.com/KezPos/KezPos/releases/download/v1.4.5/KezPos-v1.4.5.apk",
+      url: "https://github.com/KezPos/KezPos/releases/download/v1.4.6/KezPos-v1.4.6.apk",
       size: "38 MB",
       requirement: "Android 8+",
     },
     {
       platform: "Windows",
       label: "Download for Windows",
-      url: "https://github.com/KezPos/KezPos/releases/download/v1.4.5/KezPos-v1.4.5-setup.exe",
+      url: "https://github.com/KezPos/KezPos/releases/download/v1.4.6/KezPos-v1.4.6-setup.exe",
       size: "35 MB",
       requirement: "Windows",
     },
