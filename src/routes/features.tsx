@@ -62,8 +62,8 @@ const features: Feature[] = [
     src: images.checkout,
     label: "KezPos checkout",
     items: [
-      "Search by item name or selling unit, with stock shown as you type",
-      "Discounts per item or on the whole sale, as a percentage or an amount",
+      "Search by item name or selling unit, with price, pack size and stock shown as you type",
+      "Adjust the price per item or on the whole sale, apply a discount or even a markup. Just pick an amount in cash or a percent and let KezPos handle the math.",
       "Quantities with decimals, like 2.5 kg",
       "Pay in cash or M-Pesa, or part now and the rest on credit",
       "If a connection drops mid-sale, KezPos checks before recording the same sale twice",
