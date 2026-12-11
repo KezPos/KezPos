@@ -1,19 +1,19 @@
 {
   "versionCode": 4030,
-  "versionName": "1.5.1",
+  "versionName": "1.5.2",
   "minSupportedVersionCode": 4025,
-  "minSupportedVersionName": "1.4.6",
+  "minSupportedVersionName": "1.5.2",
   "releaseDate": "2026-11-9",
   "whatsNew": " Suppliers: record supplier orders, receive stock and track what you owe.\n Expenses: track rent, power, salaries and other bills.\n M-Pesa: send an STK push from the sale, or attach a payment you have already received.\n Oversell: optionally allow selling an item after its stock reaches zero.\n KRA eTIMS: you can now turn it on or off.",
-  "downloadUrl": "https://github.com/KezPos/KezPos/releases/download/v1.5.1/KezPos-v1.5.1.apk",
-  "windowsDownloadUrl": "https://github.com/KezPos/KezPos/releases/download/v1.5.1/KezPos-v1.5.1-setup.exe",
+  "downloadUrl": "https://github.com/KezPos/KezPos/releases/download/v1.5.2/KezPos-v1.5.2.apk",
+  "windowsDownloadUrl": "https://github.com/KezPos/KezPos/releases/download/v1.5.2/KezPos-v1.5.2-setup.exe",
   "linuxDownloadUrl": null,
   "macosDownloadUrl": null,
   "forceUpdate": false,
   "allowPay": false,
   "payDisabledMessage": "Payments are paused for scheduled maintenance.",
   "baseUrl": "https://kezpos.co.ke",
-  "sha256": "0dfa792b61c6b02d1161f56032cea88f1efd129fc26cf8a314bc06116578a7e1",
-  "sha256Windows": "3ecc7c4944b7a704ccca8b895dd9cf24785773339f25d460eed27070ca495def",
-  "signature": "CxxwIVQ0SMY4EqA9cfNkuDry/kp01g1Hz3gvtzTfrAb6WL6jckOmIYr7UM5eEc+hWuzALacNDpvZF719WLHKCw=="
+  "sha256": "b35cb8f7a62ebe880930ad0c909b2446ef10c0ad70787c2dca855cf3c8a21009",
+  "sha256Windows": "05f48e9dc3ed031ad119e829bcc09aa3cd8711abe97a8201e87a58122a085b63",
+  "signature": "zZqduT8cH6YK8a8imyu6Ox1vxgKq4PXzCUcnEEBBgAPXeYG6yaJ9FJywht9BLhXP5aNRnMoGWUagUjM6fTumAw=="
 }

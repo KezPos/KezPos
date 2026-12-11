@@ -242,7 +242,7 @@ function FeatureSection({ f, flip }: { f: Feature; flip: boolean }) {
         src={f.src}
         label={f.label ?? f.title}
         kind={f.kind ?? "phone"}
-        className={f.kind === "laptop" ? undefined : "!w-[250px]"}
+        className={f.kind === "laptop" ? undefined : "w-62.5!"}
       />
     ) : null);
 

@@ -1,5 +1,5 @@
 export const KEZPOS = {
-  version: "v1.5.1",
+  version: "v1.5.2",
   email: "support@kezpos.co.ke",
   whatsapp: "254745105755",
   // Usernames only, no @ and no link. Leave "" to hide an icon.
@@ -16,14 +16,14 @@ export const KEZPOS = {
     {
       platform: "Android",
       label: "Download APK",
-      url: "https://github.com/KezPos/KezPos/releases/download/v1.5.1/KezPos-v1.5.1.apk",
+      url: "https://github.com/KezPos/KezPos/releases/download/v1.5.2/KezPos-v1.5.2.apk",
       size: "40 MB",
       requirement: "Android 8+",
     },
     {
       platform: "Windows",
       label: "Download for Windows",
-      url: "https://github.com/KezPos/KezPos/releases/download/v1.5.1/KezPos-v1.5.1-setup.exe",
+      url: "https://github.com/KezPos/KezPos/releases/download/v1.5.2/KezPos-v1.5.2-setup.exe",
       size: "36 MB",
       requirement: "Windows",
     },
