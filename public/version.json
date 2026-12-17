@@ -9,7 +9,7 @@
   "windowsDownloadUrl": "https://github.com/KezPos/KezPos/releases/download/v1.6.0/KezPos-v1.6.0-setup.exe",
   "linuxDownloadUrl": null,
   "macosDownloadUrl": null,
-  "forceUpdate": true,
+  "forceUpdate": false,
   "allowPay": false,
   "payDisabledMessage": "Payments are paused for scheduled maintenance.",
   "baseUrl": "https://kezpos.co.ke",
