@@ -1,276 +1,177 @@
-import { pageHead } from "@/components/site/config";
+import { KEZPOS, pageHead } from "@/components/site/config";
 import { ClosingCTA } from "@/components/site/cta";
 import { Device, images } from "@/components/site/devices";
 import { SiteShell } from "@/components/site/shell";
 import { Bullets, Heading, Page } from "@/components/site/ui";
 import seo from "@/seo.json";
-import { createFileRoute } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { Link, createFileRoute } from "@tanstack/react-router";
 
-type Feature = {
-  id: string;
-  nav: string;
-  title: string;
-  text: string;
-  items: string[];
-  src?: string;
-  label?: string;
-  kind?: "phone" | "laptop";
-  aside?: ReactNode;
-};
-
-const etimsSteps = [
-  [
-    "Send us your details",
-    "Share the business and KRA information needed for eTIMS.",
-  ],
-  [
-    "We configure it",
-    "We connect your shop through DigiTax and store the credentials securely.",
-  ],
-  [
-    "Sell as usual",
-    "Receipts and refunds are submitted automatically. If you are offline, they are queued and retried.",
-  ],
-];
-
-const etimsAside = (
-  <div>
-    <h3 className="text-base font-medium">How setup works</h3>
-    <ol className="mt-6 space-y-6">
-      {etimsSteps.map(([t, d], i) => (
-        <li key={t} className="flex gap-5">
-          <span className="font-display text-2xl leading-7 text-primary">
-            {i + 1}
-          </span>
-          <div>
-            <h4 className="font-display text-lg">{t}</h4>
-            <p className="mt-1 text-base leading-7 text-foreground/75">{d}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </div>
-);
-
-const features: Feature[] = [
+const features = [
   {
     id: "checkout",
     nav: "Checkout",
-    title: "Checkout",
-    text: "Search for an item, set the quantity, take payment and print the receipt. Totals and change are worked out for you, and on a computer you can run the whole sale from the keyboard.",
-    src: images.checkout,
-    label: "KezPos checkout",
+    title: "Keep the queue moving",
+    text: "A slow till loses customers. Find the item, take the money and print the receipt, with totals and change worked out for you.",
     items: [
-      "Search by item name or selling unit, with price, pack size and stock shown as you type",
-      "Adjust the price per item or on the whole sale, apply a discount or even a markup. Just pick an amount in cash or a percent and let KezPos handle the math.",
-      "Quantities with decimals, like 2.5 kg",
-      "Pay in cash or M-Pesa, or part now and the rest on credit",
-      "If a connection drops mid-sale, KezPos checks before recording the same sale twice",
+      "Search by name, with price and stock shown",
+      "Cash, M-Pesa or part payment on credit",
+      "Discounts and price changes at the till",
+      "Full keyboard checkout on a computer",
     ],
+    src: images.checkout,
+    laptop: false,
   },
   {
     id: "mpesa",
     nav: "M-Pesa",
-    title: "M-Pesa",
-    text: "Send an STK push from the checkout, or let customers pay your till or paybill and attach the payment to the sale afterwards. We handle the setup.",
-    src: images.mpesa,
-    label: "KezPos M-Pesa received payments",
+    title: "Know the money came in",
+    text: "A screenshot or a customer's word is not payment. Send an STK push and the sale saves once they pay.",
     items: [
-      "The sale is saved only after the customer has paid",
-      "KezPos checks that a sale can be recorded before it sends the push, so no one is charged for a sale that fails",
-      "Payments to your till or paybill appear in the app, ready to attach",
-      "Each payment can be used once, and you get a warning when two waiting payments have the same amount",
-      "Credentials stay on our servers, not on your device",
+      "Attach till and paybill payments to sales",
+      "Each payment can only be used once",
+      "We set it up for you",
     ],
+    src: images.mpesa,
+    laptop: false,
+  },
+  {
+    id: "people",
+    nav: "People",
+    title: "Know who owes you",
+    text: "Debts written in a notebook get forgotten or disputed. Every customer has one record with their purchases, payments and balance.",
+    items: [
+      "Search by name or phone, with a debtors list and total owed",
+      "Repayments go to the oldest credit sale first",
+      "Call, WhatsApp or email a debt reminder",
+      "Add old balances from your notebook",
+    ],
+    src: images.people,
+    laptop: true,
   },
   {
     id: "etims",
     nav: "KRA eTIMS",
-    title: "KRA eTIMS",
-    text: "KezPos connects to KRA eTIMS through DigiTax, so receipts and refunds are submitted as part of normal selling. There is nothing extra to do at the counter.",
-    aside: etimsAside,
+    title: "Stay KRA ready without extra work",
+    text: "Nobody wants to type every sale twice. KezPos sends receipts and refunds to KRA through DigiTax while you serve.",
     items: [
-      "Receipts and refunds are submitted automatically, without holding up the sale",
-      "Anything that fails, or was sold offline, is retried on its own",
-      "Add a buyer's KRA PIN to any sale",
-      "Detailed receipts print the tax breakdown, KRA QR code and invoice number",
-      "Credentials are stored securely on our servers, not on your device",
+      "Offline sales are sent when you reconnect",
+      "Add a buyer's KRA PIN to a sale",
+      "We set it up once you send us your details",
     ],
+    src: images.receipt,
+    laptop: false,
   },
   {
     id: "refunds",
     nav: "Refunds",
-    src: images.refunds,
-    kind: "laptop",
-    label: "KezPos refunds",
-    title: "Refunds and returns",
-    text: "Refund part or all of a sale from the original receipt. KezPos works out what each item is worth after discounts, so the refund is fair.",
+    title: "Give back the right amount",
+    text: "Returns get messy when there was a discount or a debt. KezPos works it out from the original receipt.",
     items: [
-      "Refund only what is left to refund on each line",
-      "Credit the customer had not paid is cancelled, not paid back in cash",
-      "Returned goods wait in a restock queue. Restock them, or dismiss them as damaged, expired or not resellable",
-      "Refunds of KRA-reported sales are sent as credit notes with a KRA reason code",
-      "Print or share the credit note like a receipt",
+      "Full or partial refunds",
+      "Unpaid credit is cancelled, not paid out in cash",
+      "Choose whether returned goods go back on the shelf",
     ],
+    src: images.refunds,
+    laptop: true,
   },
   {
     id: "inventory",
     nav: "Inventory",
-    title: "Inventory",
-    text: "Group products into categories and see at a glance what is running low or has run out. Electronics get the extra detail they need.",
-    src: images.inventory,
-    label: "KezPos inventory",
+    title: "Never be surprised by an empty shelf",
+    text: "You should not learn you are out of stock from a customer. Low items are flagged as you sell.",
     items: [
-      "Categories carry a default tax type. Items follow it or set their own",
-      "Sell by the piece, dozen or carton, each with its own price",
-      "A low-stock alert for each item, and a Low Stock list",
-      "Condition, IMEI or serial number, and notes for electronics",
-      "Margin shown as soon as you enter cost and price",
-      "Deleted items go to Trash, and items with sales history are kept so your records stay whole",
+      "Low stock alerts",
+      "Piece, dozen or carton, each with its own price",
+      "IMEI, serial number and condition for electronics",
     ],
+    src: images.inventory,
+    laptop: false,
   },
   {
     id: "suppliers",
     nav: "Suppliers",
-    src: images.suppliers,
-    kind: "laptop",
-    label: "KezPos suppliers",
-    title: "Suppliers and stock orders",
-    text: "Record what you order, mark it received when it arrives, and KezPos adds the stock, updates the cost and keeps track of what you still owe.",
+    title: "No more arguing over what you owe",
+    text: "Record each order and payment, and your supplier balance stays up to date.",
     items: [
-      "Order in the unit you buy, like a crate. Stock is added in your base unit when it arrives",
-      "Add delivery or transport fees to an order",
-      "When a price rises, choose whether the stock on your shelf keeps its old cost until it sells out",
-      "Pay a supplier in full or in parts, with the balance and history on one screen",
+      "Received orders add stock and cost",
+      "Pay in full or in parts",
+      "Keep old stock at its old cost when prices rise",
     ],
+    src: images.suppliers,
+    laptop: true,
   },
   {
     id: "expenses",
     nav: "Expenses",
-    src: images.expenses,
-    kind: "laptop",
-    label: "KezPos expenses",
-    title: "Expenses",
-    text: "Track rent, electricity, water, salaries, transport, internet and licences. Mark a bill paid and the next due date moves forward by itself.",
+    title: "Do not let rent catch you off guard",
+    text: "See which bills are coming, and what they take out of your profit.",
     items: [
-      "Weekly or monthly repeats, with due and overdue bills flagged",
-      "Choose how many days ahead a bill counts as due",
-      "What you have spent this month and this year, with the history of each payment",
-      "Paid expenses come off your net profit in Reports",
+      "Due and overdue bills flagged",
+      "Weekly and monthly repeats",
+      "Paid bills come off your net profit",
     ],
+    src: images.expenses,
+    laptop: true,
   },
   {
     id: "reports",
     nav: "Reports",
-    title: "Reports",
-    text: "Sales, products and customers, for today, the week, the month or the year. See where the money came from and what is left after costs.",
-    src: images.reports2,
-    label: "KezPos reports",
+    title: "See what you really made",
+    text: "Sales are not profit. KezPos subtracts costs and expenses so you can decide what to stock and what to drop.",
     items: [
-      "Net revenue, cost of goods, gross profit and net profit after expenses",
-      "Most and least sold products, and which earn the most profit",
-      "Each customer's spend, visits, debt, refunds and an activity calendar",
-      "Revenue and profit charts, with tax collected when eTIMS is on",
-      "Export financial, inventory and customer reports as PDF",
+      "Gross and net profit",
+      "Best and slowest sellers",
+      "Customer spending and debt",
+      "PDF export",
     ],
+    src: images.reports2,
+    laptop: false,
   },
   {
     id: "cashiers",
     nav: "Cashiers",
-    title: "Cashier mode",
-    text: "Connect your team's phones or computers to your admin device over your shop's Wi-Fi, so they can serve customers while you keep control.",
-    src: images.cashier,
-    kind: "laptop",
-    label: "KezPos Windows cashier view",
+    title: "Let staff sell while you stay in charge",
+    text: "You cannot stand at the counter all day. Cashiers sell from their own devices and you set the limits.",
     items: [
-      "Cashier devices need no account and no internet, only your Wi-Fi",
-      "Cashiers can sell, take payment, add customers, record debt payments and print receipts",
-      "Refunds, stock, prices, reports and settings stay with the admin",
-      "Choose per device whether margins are visible",
-      "Up to 10 cashier devices, included in your subscription",
+      "Refunds, stock and reports stay with you",
+      "Permission needed for margins, price changes, customers and debt",
+      "Works over your Wi-Fi, up to 10 devices",
     ],
+    src: images.cashier,
+    laptop: true,
   },
   {
     id: "picking",
     nav: "Order picking",
-    src: images.picker,
-    label: "KezPos picker",
-    title: "Order picking",
-    text: "For wholesalers and shops that pack orders. Switch a cashier device to Picker mode and it becomes a prep queue: customer name, items and quantities, with no prices, totals or phone numbers.",
+    title: "Pack orders without sharing the bill",
+    text: "Your packer needs to know what to pack, not what the customer paid.",
     items: [
-      "Mark an order prepared, skip it, or reopen it",
-      "Note any missing items when you complete a ticket, and the admin is told",
-      "Keeps working if the connection drops, and catches up when it returns",
-      "Android picker devices get a notification when a new order arrives",
+      "Packing list with items and quantities",
+      "Mark orders prepared or skipped",
+      "Missing items are reported to you",
     ],
+    src: images.picker,
+    laptop: false,
   },
 ];
-
-const details = [
-  {
-    title: "Customers and credit",
-    text: "Save customers once and see their purchases and payments in one place. Record a debt or a repayment from their profile. Repayments go to the oldest credit sale first.",
-  },
-  {
-    title: "Receipts",
-    text: "Print on 58mm or 80mm thermal printers over Bluetooth or USB. Choose a compact or detailed layout, set your own thank-you and refund messages and signature space, and share receipts as images.",
-  },
-  {
-    title: "Offline use",
-    text: "Selling, receipts, stock, customers, suppliers, expenses and reports all work without internet. M-Pesa needs a connection, and eTIMS waits until you are back online. Your data syncs to the cloud when you reconnect.",
-  },
-  {
-    title: "Backup and export",
-    text: "Save a full backup any time, as one database file or as CSV tables. Restore from it, or sign in on a new device to get your synced data back.",
-  },
-  {
-    title: "Calculator",
-    text: "A business calculator with memory and a grand total, plus change and margin keys, so you can price an item or check change without leaving the app.",
-  },
-  {
-    title: "Appearance",
-    text: "Light or dark theme, and five accent colours: blue, green, purple, teal or amber.",
-  },
-];
-
-function FeatureSection({ f, flip }: { f: Feature; flip: boolean }) {
-  const side =
-    f.aside ??
-    (f.src ? (
-      <Device
-        src={f.src}
-        label={f.label ?? f.title}
-        kind={f.kind ?? "phone"}
-        className={f.kind === "laptop" ? undefined : "w-62.5!"}
-      />
-    ) : null);
-
-  return (
-    <Page id={f.id}>
-      <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-        <div className={flip ? "md:order-2" : ""}>
-          <Heading>{f.title}</Heading>
-          <p className="mt-5 text-base leading-7 text-foreground/75">
-            {f.text}
-          </p>
-          {side && <Bullets items={f.items} />}
-        </div>
-        {side ?? <Bullets items={f.items} className="mt-0" />}
-      </div>
-    </Page>
-  );
-}
 
 export const Route = createFileRoute("/features")({
   head: () => pageHead(seo.features.title, seo.features.description),
   component: () => (
     <SiteShell>
       <section className="mx-auto w-full max-w-5xl px-5 pt-10 pb-12 text-center sm:pt-16 sm:pb-16">
-        <h1 className="font-display text-4xl sm:text-6xl">Features</h1>
+        <h1 className="mx-auto max-w-3xl font-display text-4xl text-balance sm:text-6xl">
+          Less guessing. More control of your shop.
+        </h1>
         <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-foreground/75">
-          Sales, stock, customers, suppliers, expenses, tax and payments in one
-          app for Android and Windows.
+          Here is how KezPos helps with the things that cost shop owners time
+          and money.
+        </p>
+        <p className="mt-4 text-sm text-muted-foreground">
+          From Ksh {KEZPOS.plans[0].price} a month. Free for 7 days.{" "}
+          <Link to="/" hash="pricing" className="text-primary">
+            See pricing
+          </Link>
         </p>
         <nav
           aria-label="Jump to a feature"
@@ -287,24 +188,25 @@ export const Route = createFileRoute("/features")({
           ))}
         </nav>
       </section>
-
       {features.map((f, i) => (
-        <FeatureSection key={f.id} f={f} flip={i % 2 === 1} />
-      ))}
-
-      <Page>
-        <div className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
-          {details.map((d) => (
-            <div key={d.title} className="border-t pt-5">
-              <h2 className="font-display text-2xl">{d.title}</h2>
-              <p className="mt-3 text-base leading-7 text-foreground/75">
-                {d.text}
+        <Page key={f.id} id={f.id}>
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+            <div className={i % 2 === 1 ? "md:order-2" : ""}>
+              <Heading>{f.title}</Heading>
+              <p className="mt-5 text-base leading-7 text-foreground/75">
+                {f.text}
               </p>
+              <Bullets items={f.items} />
             </div>
-          ))}
-        </div>
-      </Page>
-
+            <Device
+              src={f.src}
+              label={`KezPos ${f.nav}`}
+              kind={f.laptop ? "laptop" : "phone"}
+              className={f.laptop ? undefined : "w-62.5!"}
+            />
+          </div>
+        </Page>
+      ))}
       <ClosingCTA />
     </SiteShell>
   ),

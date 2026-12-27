@@ -1,8 +1,8 @@
 {
-  "versionCode": 4031,
+  "versionCode": 4040,
   "versionName": "1.6.0",
-  "minSupportedVersionCode": 4025,
-  "minSupportedVersionName": "1.5.2",
+  "minSupportedVersionCode": 4040,
+  "minSupportedVersionName": "1.6.0",
   "releaseDate": "2026-11-9",
   "whatsNew": " Suppliers: record supplier orders, receive stock and track what you owe.\n Expenses: track rent, power, salaries and other bills.\n M-Pesa: send an STK push from the sale, or attach a payment you have already received.\n Oversell: optionally allow selling an item after its stock reaches zero.\n KRA eTIMS: you can now turn it on or off.",
   "downloadUrl": "https://github.com/KezPos/KezPos/releases/download/v1.6.0/KezPos-v1.6.0.apk",

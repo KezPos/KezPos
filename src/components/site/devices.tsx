@@ -6,8 +6,9 @@ import { Button } from "./button";
 const img = (file: string) => `${import.meta.env.BASE_URL}images/${file}`;
 export const images = {
   home: img("app-home.png"),
+  people: img("people.png"),
   checkout: img("checkout.png"),
-  receipt: img("elecreceipt.png"),
+  receipt: img("receipt.png"),
   reports: img("reports.png"),
   reports2: img("reports-2.png"),
   inventory: img("inventory.png"),
@@ -33,25 +34,44 @@ export function Device({
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const phone = kind === "phone";
   return (
     <>
       <figure
         className={cn(
-          "device-fig relative mx-auto",
-          kind === "phone" ? "w-[210px] max-w-full" : "w-full max-w-[680px]",
+          "device-fig relative mx-auto [container-type:inline-size]",
+          phone ? "w-[210px] max-w-full" : "w-full max-w-[680px]",
           className,
         )}
       >
-        <div className={kind === "phone" ? "phone-frame" : "laptop-frame"}>
-          <img
-            src={src}
-            alt={label}
-            loading="lazy"
-            width={kind === "phone" ? 720 : 1366}
-            height={kind === "phone" ? 1640 : 768}
-          />
-        </div>
-        {kind === "laptop" && <div aria-hidden className="laptop-base" />}
+        {phone ? (
+          // Thin, even bezel. The screen is exactly 1080 x 2280 (OnePlus 6).
+          <div className="rounded-[11cqw] bg-neutral-900 p-[2.5cqw] shadow-2xl ring-1 ring-white/15">
+            <div className="aspect-[1080/2280] overflow-hidden rounded-[8.5cqw] bg-black">
+              <img
+                src={src}
+                alt={label}
+                loading="lazy"
+                width={1080}
+                height={2280}
+                className="block h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="laptop-frame">
+              <img
+                src={src}
+                alt={label}
+                loading="lazy"
+                width={1366}
+                height={768}
+              />
+            </div>
+            <div aria-hidden className="laptop-base" />
+          </>
+        )}
         <Button
           onClick={() => setOpen(true)}
           aria-label={`Enlarge ${label}`}
@@ -60,7 +80,7 @@ export function Device({
             width: "clamp(22px, 11cqw, 32px)",
             height: "clamp(22px, 11cqw, 32px)",
           }}
-          className="absolute right-[3cqw] bottom-[4cqw] rounded-full bg-card/95 p-0"
+          className="absolute right-[5cqw] bottom-[5cqw] rounded-full bg-card/95 p-0"
         >
           <Maximize2 className="size-3.5" />
         </Button>

@@ -24,7 +24,7 @@ const steps: Record<string, string[]> = {
   Android: [
     "Download the APK above. It saves to your Downloads folder.",
     `Open KezPos-${v}.apk and tap Install. If Android blocks it, allow your browser or Files app to install unknown apps (Settings → Apps → Special app access → Install unknown apps), then turn that permission off again afterwards.`,
-    "Open KezPos, create an account with your email and business name, and add your first product.",
+    "Open KezPos, create an account, confirm your email, then add your shop name and first product.",
   ],
   Windows: [
     "Download the installer above.",
@@ -56,7 +56,7 @@ const faqs: [string, string][] = [
   ],
   [
     "Which printers are supported?",
-    "Standard 58mm and 80mm Bluetooth thermal printers. The app scans for nearby printers when you connect.",
+    "58mm and 80mm thermal printers. Android uses Bluetooth. Windows uses any printer installed on the computer, including USB.",
   ],
   [
     "KezPos won't open on Windows. What should I do?",

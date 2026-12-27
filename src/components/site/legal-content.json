@@ -358,7 +358,7 @@
       "blocks": [
         {
           "kind": "p",
-          "text": "The App may send you notifications, such as stock alerts and service messages. You can disable notifications at any time in your device settings."
+          "text": "The App may send you notifications, such as new order alerts on picker devices. You can disable notifications at any time in your device settings."
         }
       ]
     },
